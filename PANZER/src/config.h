@@ -20,8 +20,7 @@
 #define XSHUTR 19
 #define XSHUTM 15
 #define BUZ 22
-#define BUT 21
-#define NINETY 35
+#define BUT 27
 
 #define KOLEYA 105
 

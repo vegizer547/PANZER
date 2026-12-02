@@ -47,7 +47,7 @@ void setup()
   digitalWrite(BUZ, 0);
   delay(500);
 
-  goLine();
+  //goLine();
 
   //forward(400);
   //delay(1000);
@@ -56,9 +56,11 @@ void setup()
   //left(90);
   //right(90);
   //backward(50);
+  //Print_MAX_MIN_Line();
 }
 
 void loop()
 {
-  //Serial.println(motor_sp);
+  ReadCalibratedLine();
+  PrintLineData();
 }

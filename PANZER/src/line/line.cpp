@@ -1,16 +1,44 @@
 #include "line.h"
 #include "../motors/motors.h"
 
-static line_data line[8];
+static line_data line[12];
 
 void ReadRawLine()
 {
-    for (int a = 0; a < 8; a++)
+    for (int a = 0; a <= 7; a++)
     {
         for (int i = 0; i <= 3; i++)
             digitalWrite(0 + i, bitRead(a, i));
         line[a].raw = analogRead(26);
     }
+}
+
+void Print_MAX_MIN_Line()
+{
+    for (int i = 0; i < 8; i++)
+    {
+        Serial.print(line[i].min);
+        Serial.print("   ");
+    }
+    Serial.println();
+    for (int i = 0; i < 8; i++)
+    {
+        Serial.print(line[i].max);
+        Serial.print("   ");
+    }
+    Serial.println();
+}
+
+void PrintLineData()
+{
+    for (int i = 0; i < 8; i++)
+    {
+        Serial.print(i);
+        Serial.print(": ");
+        Serial.print(line[i].calib);
+        Serial.print("   ");
+    }
+    Serial.println();
 }
 
 void ManualCalib()
@@ -33,7 +61,7 @@ void AutoCalib()
     Serial.println("Дописать когда будут готовы моторы");
 }
 
-void ReadCalibratedValue()
+void ReadCalibratedLine()
 {
     ReadRawLine();
     for (int i = 0; i < 8; i++)
@@ -50,7 +78,7 @@ void ReadCalibratedValue()
 static uint16_t lastPosition = 2500;
 uint16_t GetLinePos()
 {
-    ReadCalibratedValue();
+    ReadCalibratedLine();
     bool onLine = false;
     uint32_t avg = 0; // this is for the weighted total
     uint32_t sum = 0; // this is for the denominator, which is <= 64000
@@ -82,7 +110,7 @@ void goLine()
     mr(constrain(motor_sp + out, -255, 255));
     if (line[0].state == 1 || line[7].state == 1)
     {
-        //ColorHandler();
+        // ColorHandler();
         forward(30);
     }
 }

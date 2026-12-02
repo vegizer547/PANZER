@@ -12,8 +12,10 @@ struct line_data {
 };
 
 void ReadRawLine();
-void CalibrateLine();
+void ReadCalibratedLine();
 void ManualCalib();
 void AutoCalib();
 uint16_t GetLinePos();
 void goLine();
+void Print_MAX_MIN_Line();
+void PrintLineData();
