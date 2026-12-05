@@ -2,6 +2,7 @@
 #include "line/line.h"
 #include "motors/motors.h"
 #include "sensor/encoders/encoders.h"
+#include "dop_dunc/buz.h"
 
 void setup()
 {
@@ -9,6 +10,7 @@ void setup()
   Serial2.setTX(20);
   Serial2.setRX(21);
   Serial2.begin(9600);
+  Serial2.setTimeout(5);
   delay(200);
 
   pinMode(29, INPUT);
@@ -31,36 +33,33 @@ void setup()
 
   regulator.setDirection(NORMAL);
   regulator.setLimits(-255, 255);
-  regulator.setpoint = 2500;
+  regulator.setpoint = SETPOINT;
 
   motors.setDirection(REVERSE);
   motors.setLimits(-255, 255);
   
   attachInterrupt(digitalPinToInterrupt(ENC_PIN0), l_InterruptHandler, CHANGE);
   attachInterrupt(digitalPinToInterrupt(ENC_PIN1), r_InterruptHandler, CHANGE);
-  digitalWrite(BUZ, 1);
-  delay(50);
-  digitalWrite(BUZ, 0);
-  ManualCalib();
-  digitalWrite(BUZ, 1);
-  delay(50);
-  digitalWrite(BUZ, 0);
+  
+  InitColor();
+
+  buz_pic(50);
+  //ManualCalib();
+  //buz_pic(50);
   delay(500);
 
-  //goLine();
-
-  //forward(400);
-  //delay(1000);
-  //ml(0);
-  //mr(0);
   //left(90);
-  //right(90);
-  //backward(50);
+
   //Print_MAX_MIN_Line();
 }
 
 void loop()
 {
-  ReadCalibratedLine();
-  PrintLineData();
+  //checkSerialPID();
+  //goLine();
+  //PrintLineData();
+  //Блок линии не рабоатет из за аппаратной части 
+
+  PrintColor(); // рабоатет
+  ColorHandler();
 }

@@ -19,3 +19,4 @@ uint16_t GetLinePos();
 void goLine();
 void Print_MAX_MIN_Line();
 void PrintLineData();
+void checkSerialPID();

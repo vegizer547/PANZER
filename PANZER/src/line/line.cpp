@@ -29,16 +29,64 @@ void Print_MAX_MIN_Line()
     Serial.println();
 }
 
+static uint64_t last_print = millis();
+
 void PrintLineData()
 {
-    for (int i = 0; i < 8; i++)
+    if (millis() - last_print >= 50)
     {
-        Serial.print(i);
-        Serial.print(": ");
-        Serial.print(line[i].calib);
-        Serial.print("   ");
+        ReadCalibratedLine();
+        for (int i = 0; i < 8; i++)
+        {
+            Serial.print(i);
+            Serial.print(": ");
+            Serial.print(line[i].state);
+            Serial.print("\t");
+            Serial2.print(i);
+            Serial2.print(": ");
+            Serial2.print(line[i].state);
+            Serial2.print(" ");
+        }
+        Serial.println();
+        Serial2.println();
+        last_print = millis();
     }
-    Serial.println();
+}
+
+void checkSerialPID() {
+    if (!Serial2.available()) return;
+
+    String data = Serial2.readStringUntil('\n');
+    data.trim();
+
+    if (data.startsWith("PID:")) {
+        String values = data.substring(4);
+        
+        int c1 = values.indexOf(',');
+        int c2 = values.indexOf(',', c1 + 1);
+        int c3 = values.indexOf(',', c2 + 1);
+
+        if (c1 > 0 && c2 > c1 && c3 > c2) {
+            float newKp = values.substring(0, c1).toFloat();
+            float newKi = values.substring(c1 + 1, c2).toFloat();
+            float newKd = values.substring(c2 + 1, c3).toFloat();
+            int newDt   = values.substring(c3 + 1).toInt();
+
+            regulator.Kp = newKp;
+            regulator.Ki = newKi;
+            regulator.Kd = newKd;
+            
+            if (newDt > 0) {
+                regulator.setDt(newDt); // Обновляем период работы таймера ПИД в мс
+            }
+
+            // Подтверждение в Serial2
+            Serial2.print("OK -> Kp: "); Serial2.print(regulator.Kp, 4);
+            Serial2.print(" Ki: "); Serial2.print(regulator.Ki, 4);
+            Serial2.print(" Kd: "); Serial2.print(regulator.Kd, 4);
+            Serial2.print(" dt(ms): "); Serial2.println(newDt);
+        }
+    }
 }
 
 void ManualCalib()
@@ -68,14 +116,14 @@ void ReadCalibratedLine()
     {
         line[i].calib = map(line[i].raw, line[i].min, line[i].max, 0, 1000);
         line[i].calib = constrain(line[i].calib, 0, 1000);
-        if (line[i].calib >= 600)
+        if (line[i].calib >= 650)
             line[i].state = 1;
         else
             line[i].state = 0;
     }
 }
 
-static uint16_t lastPosition = 2500;
+static uint16_t lastPosition = SETPOINT;
 uint16_t GetLinePos()
 {
     ReadCalibratedLine();
@@ -83,12 +131,12 @@ uint16_t GetLinePos()
     uint32_t avg = 0; // this is for the weighted total
     uint32_t sum = 0; // this is for the denominator, which is <= 64000
 
-    for (uint8_t i = 0; i < 4; i++)
+    for (uint8_t i = 0; i < 6; i++)
     {
-        uint16_t value = line[i + 2].calib;
-        if (value > 800)
+        uint16_t value = line[i + 1].calib;
+        if (value > 650)
             onLine = true;
-        if (value > 400)
+        if (value > 100)
         {
             avg += (uint32_t)value * ((i + 1) * 1000);
             sum += value;
@@ -111,6 +159,6 @@ void goLine()
     if (line[0].state == 1 || line[7].state == 1)
     {
         // ColorHandler();
-        forward(30);
+        //forward(30);
     }
 }

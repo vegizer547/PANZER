@@ -29,13 +29,15 @@ const float DIST_PER_TICK = (PI * 55.5) / (26. * 2.);
 
 inline bool is_drive = 1;
 
-inline GyverPID regulator(0.5, 0, 0, 2); // настроить 
+inline const int SETPOINT = 3500;
+
+inline GyverPID regulator(0.115, 0.0, 0.35, 10); // настроить // 0.5, 0, 0, 2 // 
 inline GyverPID motors(5, 0, 0.2, 10);
 
 inline Adafruit_TCS34725 tcs = Adafruit_TCS34725(TCS34725_INTEGRATIONTIME_2_4MS, TCS34725_GAIN_4X);
 inline Adafruit_TCS34725 tcs2 = Adafruit_TCS34725(TCS34725_INTEGRATIONTIME_2_4MS, TCS34725_GAIN_4X);
 
-inline int speed = 30; //Скорость в процентах
+inline int speed = 65; //Скорость в процентах
 inline int motor_sp = map(speed, 0, 100, 0, 255); // при sp = 26: msp = 66
 
 
