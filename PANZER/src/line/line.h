@@ -20,3 +20,7 @@ void goLine();
 void Print_MAX_MIN_Line();
 void PrintLineData();
 void checkSerialPID();
+
+// Доступ к массиву датчиков линии без копирования: [0..7],
+// поле .calib — откалиброванное значение (0..1000), .state — линия/фон.
+const line_data* GetLine();

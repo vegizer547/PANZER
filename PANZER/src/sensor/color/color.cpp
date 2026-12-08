@@ -2,6 +2,9 @@
 #include "../../motors/motors.h"
 #include "../../dop_dunc/buz.h"
 
+static Adafruit_TCS34725 tcs = Adafruit_TCS34725(TCS34725_INTEGRATIONTIME_2_4MS, TCS34725_GAIN_4X);
+static Adafruit_TCS34725 tcs2 = Adafruit_TCS34725(TCS34725_INTEGRATIONTIME_2_4MS, TCS34725_GAIN_4X);
+
 static col_sens color_sensor;
 
 static void classify(color &c)

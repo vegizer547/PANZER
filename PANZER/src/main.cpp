@@ -3,6 +3,8 @@
 #include "motors/motors.h"
 #include "sensor/encoders/encoders.h"
 #include "dop_dunc/buz.h"
+#include "sensor/distance/distance.h"
+#include "sensor/button/button.h"
 
 void setup()
 {
@@ -41,6 +43,8 @@ void setup()
   attachInterrupt(digitalPinToInterrupt(ENC_PIN0), l_InterruptHandler, CHANGE);
   attachInterrupt(digitalPinToInterrupt(ENC_PIN1), r_InterruptHandler, CHANGE);
   
+  
+  InitDistSensors();
   InitColor();
 
   buz_pic(50);
@@ -60,6 +64,10 @@ void loop()
   //PrintLineData();
   //Блок линии не рабоатет из за аппаратной части 
 
-  PrintColor(); // рабоатет
-  ColorHandler();
+  //PrintColor(); // рабоатет
+  //ColorHandler(); // Первичный тест проходит, необходимо тестировать на трассе
+  printDist(); //работает
+  safeZone(); // надо тестить на трассе
+
+  getBtnState();
 }

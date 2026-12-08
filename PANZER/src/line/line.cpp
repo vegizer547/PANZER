@@ -1,7 +1,17 @@
 #include "line.h"
-#include "../motors/motors.h"
+#include "motors/motors.h"
+#include "sensor/encoders/encoders.h"
+#include "dop_dunc/buz.h"
+#include "sensor/distance/distance.h"
+#include "sensor/button/button.h"
+
 
 static line_data line[12];
+
+const line_data* GetLine()
+{
+    return line;
+}
 
 void ReadRawLine()
 {
