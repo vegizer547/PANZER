@@ -60,11 +60,11 @@ void PrintLineData()
         {
             Serial.print(i);
             Serial.print(": ");
-            Serial.print(line[i].calib);
+            Serial.print(line[i].raw);
             Serial.print("\t");
             Serial2.print(i);
             Serial2.print(": ");
-            Serial2.print(line[i].calib);
+            Serial2.print(line[i].raw);
             Serial2.print(" ");
         }
         Serial.println();
@@ -136,10 +136,10 @@ void ReadCalibratedLine()
     {
         line[i].calib = map(line[i].raw, line[i].min, line[i].max, 0, 1000);
         line[i].calib = constrain(line[i].calib, 0, 1000);
-        if (line[i].calib >= 650)
-            line[i].state = 1;
-        else
+        if (line[i].calib >= 550)
             line[i].state = 0;
+        else
+            line[i].state = 1;
     }
 }
 

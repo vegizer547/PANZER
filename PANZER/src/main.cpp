@@ -47,7 +47,7 @@ void setup()
 
   buz_pic(50);
   //ManualCalib();
-  buz_pic(50);
+  //buz_pic(50);
   delay(500);
 
   //left(90);
