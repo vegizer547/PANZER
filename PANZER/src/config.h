@@ -22,12 +22,15 @@
 #define BUZ 22
 #define BUT 27
 
+inline const int LSC = 8; // Line sensor count
+//inline const int LINE_PIN[LSC] = {f, f, f, f};
+
 #define KOLEYA 105
 
 //                              диаметр  кол.прорезей
 const float DIST_PER_TICK = (PI * 55.5) / (26. * 2.); 
 
-inline bool is_drive = 1;
+inline bool is_drive = 0;
 
 inline const int SETPOINT = 3500;
 

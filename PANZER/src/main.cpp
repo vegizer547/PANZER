@@ -15,11 +15,9 @@ void setup()
   Serial2.setTimeout(5);
   delay(200);
 
-  pinMode(29, INPUT);
   pinMode(0, OUTPUT);  //s0
   pinMode(1, OUTPUT);  //s1
   pinMode(2, OUTPUT);  //s2
-  pinMode(3, OUTPUT);  //s3
   pinMode(PWMA, OUTPUT);
   pinMode(PWMB, OUTPUT);
   pinMode(AIN1, OUTPUT);
@@ -49,7 +47,7 @@ void setup()
 
   buz_pic(50);
   //ManualCalib();
-  //buz_pic(50);
+  buz_pic(50);
   delay(500);
 
   //left(90);
@@ -61,13 +59,13 @@ void loop()
 {
   //checkSerialPID();
   //goLine();
-  //PrintLineData();
+  PrintLineData();
   //Блок линии не рабоатет из за аппаратной части 
 
   //PrintColor(); // рабоатет
   //ColorHandler(); // Первичный тест проходит, необходимо тестировать на трассе
-  printDist(); //работает
-  safeZone(); // надо тестить на трассе
+  //printDist(); //работает
+  //safeZone(); // надо тестить на трассе
 
-  getBtnState();
+  //getBtnState();
 }

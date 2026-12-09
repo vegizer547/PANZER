@@ -6,7 +6,7 @@
 #include "sensor/button/button.h"
 
 
-static line_data line[12];
+static line_data line[LSC];
 
 const line_data* GetLine()
 {
@@ -15,23 +15,33 @@ const line_data* GetLine()
 
 void ReadRawLine()
 {
-    for (int a = 0; a <= 7; a++)
+    for (int a = 0; a < 8; a++)
     {
-        for (int i = 0; i <= 3; i++)
-            digitalWrite(0 + i, bitRead(a, i));
+        digitalWrite(0, bitRead(a, 0));
+        digitalWrite(1, bitRead(a, 1));
+        digitalWrite(2, bitRead(a, 2));
+        // Если GP3 прижат к LOW в setup(), его можно не дёргать каждый раз
+
+        delayMicroseconds(5); // Даём сигналу и конденсатору АЦП стабилизироваться
         line[a].raw = analogRead(26);
     }
 }
 
+/*void ReadRawLine()
+{
+    for (int i = 0; i < LSC; i++)
+        line[i].raw = analogRead(LINE_PIN[i]);
+}*/
+
 void Print_MAX_MIN_Line()
 {
-    for (int i = 0; i < 8; i++)
+    for (int i = 0; i < LSC; i++)
     {
         Serial.print(line[i].min);
         Serial.print("   ");
     }
     Serial.println();
-    for (int i = 0; i < 8; i++)
+    for (int i = 0; i < LSC; i++)
     {
         Serial.print(line[i].max);
         Serial.print("   ");
@@ -46,15 +56,15 @@ void PrintLineData()
     if (millis() - last_print >= 50)
     {
         ReadCalibratedLine();
-        for (int i = 0; i < 8; i++)
+        for (int i = 0; i < LSC; i++)
         {
             Serial.print(i);
             Serial.print(": ");
-            Serial.print(line[i].state);
+            Serial.print(line[i].calib);
             Serial.print("\t");
             Serial2.print(i);
             Serial2.print(": ");
-            Serial2.print(line[i].state);
+            Serial2.print(line[i].calib);
             Serial2.print(" ");
         }
         Serial.println();
@@ -104,7 +114,7 @@ void ManualCalib()
     for (int n = 0; n < 100000; n++)
     {
         ReadRawLine();
-        for (int i = 0; i < 8; i++)
+        for (int i = 0; i < LSC; i++)
         {
             if (line[i].raw > line[i].max)
                 line[i].max = line[i].raw;
@@ -122,7 +132,7 @@ void AutoCalib()
 void ReadCalibratedLine()
 {
     ReadRawLine();
-    for (int i = 0; i < 8; i++)
+    for (int i = 0; i < LSC; i++)
     {
         line[i].calib = map(line[i].raw, line[i].min, line[i].max, 0, 1000);
         line[i].calib = constrain(line[i].calib, 0, 1000);
