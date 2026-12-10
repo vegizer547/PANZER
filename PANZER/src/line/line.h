@@ -6,7 +6,7 @@
 struct line_data {
     int raw;
     int calib;
-    int min = 1024;
+    int min = 1023;
     int max = 0;
     bool state = 0;
 };

@@ -46,11 +46,11 @@ void setup()
   InitColor();
 
   buz_pic(50);
-  //ManualCalib();
-  //buz_pic(50);
+  ManualCalib();
+  buz_pic(50);
   delay(500);
 
-  //left(90);
+  forward(90);
 
   //Print_MAX_MIN_Line();
 }
@@ -59,8 +59,8 @@ void loop()
 {
   //checkSerialPID();
   //goLine();
-  PrintLineData();
-  //Блок линии не рабоатет из за аппаратной части 
+  //PrintLineData();
+  
 
   //PrintColor(); // рабоатет
   //ColorHandler(); // Первичный тест проходит, необходимо тестировать на трассе

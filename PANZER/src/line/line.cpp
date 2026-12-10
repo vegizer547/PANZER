@@ -27,12 +27,6 @@ void ReadRawLine()
     }
 }
 
-/*void ReadRawLine()
-{
-    for (int i = 0; i < LSC; i++)
-        line[i].raw = analogRead(LINE_PIN[i]);
-}*/
-
 void Print_MAX_MIN_Line()
 {
     for (int i = 0; i < LSC; i++)
@@ -151,9 +145,9 @@ uint16_t GetLinePos()
     uint32_t avg = 0; // this is for the weighted total
     uint32_t sum = 0; // this is for the denominator, which is <= 64000
 
-    for (uint8_t i = 0; i < 6; i++)
+    for (uint8_t i = 0; i < 8; i++)
     {
-        uint16_t value = line[i + 1].calib;
+        uint16_t value = line[i].calib;
         if (value > 650)
             onLine = true;
         if (value > 100)
